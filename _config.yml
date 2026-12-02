@@ -1,5 +1,5 @@
 title: ComStock
-description: ComStock Documentation
+description: "Documentation for ComStock, a DOE model and end-use load profile dataset of the commercial building stock, by the National Laboratory of the Rockies (NLR)."
 # theme: just-the-docs
 remote_theme: pmarsceill/just-the-docs
 # Host only. GitHub Pages adds baseurl (/ComStock.github.io) for this project site,

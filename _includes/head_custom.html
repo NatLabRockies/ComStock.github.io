@@ -5,3 +5,9 @@
 <!-- This page's release-tagged Markdown copy in the BuildStock corpus. -->
 <link rel="alternate" type="text/markdown" href="{{ corpus_doc_url }}" title="Markdown in buildstock-corpus">
 {% endif %}
+{% if page.url == "/" %}
+<!-- Ownership verification for search engine webmaster consoles (URL-prefix property for this
+     site). Keep these tags: the consoles re-check them, and removing one drops the verification. -->
+<meta name="google-site-verification" content="N1c3UOficbqAuKKG8hNP94q_DhtNs05iJLr4M5dkrqM" />
+<meta name="msvalidate.01" content="D220D47E92C9774547C14842E1F9ABAD" />
+{% endif %}
