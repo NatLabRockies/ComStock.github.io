@@ -35,7 +35,9 @@ ComStock asks and answers two questions: **(1) How is energy used in the U.S. bu
 {: .highlight-title }
 > For AI Agents and LLMs
 >
-> Answering a question about ComStock? The reference documentation (a 21.3 MB PDF) and the upgrade measure reports are PDFs that many AI tools cannot read. Their full text, and every page of this site, is published as Markdown in the [BuildStock corpus](https://github.com/NatLabRockies/buildstock-corpus), where line 1 of each file says how to cite it. Start at this site's [llms.txt]({{ site.baseurl }}/llms.txt).
+> Answering a question about ComStock? The reference documentation (a 21.3 MB PDF) and the upgrade measure reports are PDFs that many AI tools cannot read. Their full text, and every page of this site, is published as Markdown in the [BuildStock corpus](https://github.com/NatLabRockies/buildstock-corpus), where line 1 of each file says how to cite it. Start at this site's [llms.txt]({{ '/llms.txt' | absolute_url }}).
+
+{% include corpus_chapters.html pdf="comstock_reference_documentation_2025_3.pdf" size="21.3 MB" %}
 
 ## Who Uses ComStock?
 Learn who is using the data and how with the in-depth [user summary snapshot]({{  site.baseurl  }}{% link assets/files/NREL-Bldgs-BuildStock_infographic-FY25.pdf %}). A shorter version of this information is seen below.
