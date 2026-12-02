@@ -1,0 +1,22 @@
+{%- comment -%}
+The per-page pointer for AI agents and LLMs. _layouts/table_wrappers.html prints it under the
+title of every page except the home page, which has its own callout.
+
+A page that has a copy in the BuildStock corpus links that copy; every page says that the
+PDFs' text is published as Markdown and points to this site's llms.txt. Prints nothing when
+_data/corpus_index.json is absent.
+
+  corpus_guide_name in _config.yml: what this site calls its main reference PDF
+  ("technical reference guide", "reference documentation").
+{%- endcomment -%}
+{%- include corpus_lookup.html -%}
+{%- assign cp_guide = site.corpus_guide_name | default: "technical reference documentation" -%}
+{%- if corpus_index and page.url != "/" -%}
+<p class="fs-2 text-grey-dk-000" id="for-ai-agents-and-llms">For AI agents and LLMs:
+{% if corpus_doc -%}
+<a href="{{ corpus_doc_url }}">this page as Markdown</a> (release <code>{{ corpus_index.corpus_version }}</code>; line 1 says how to cite it). The {{ cp_guide }} and the upgrade measure reports are PDFs; their text is published the same way.
+{%- else -%}
+the {{ cp_guide }} and the upgrade measure reports are PDFs; their text, and the pages of this site, are published as Markdown.
+{%- endif %}
+Start at <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>.</p>
+{%- endif -%}

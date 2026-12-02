@@ -1,0 +1,64 @@
+{%- comment -%}
+Prints a link to the text (Markdown) copy of a document in the BuildStock corpus, to sit
+beside the link to the document. Prints nothing when the document is not in the corpus.
+
+  include corpus_text_link.html pdf="96634.pdf"
+  include corpus_text_link.html pdf="96634.pdf" before=" (" after=")" label="text version"
+  include corpus_text_link.html measure="env_0001"
+  (each inside the usual Liquid tag braces)
+
+  pdf      the PDF's file name, the last part of its address, spaces as they are. The match
+           is on the file name because the same report is linked at more than one host
+           (www.nlr.gov, docs.nlr.gov).
+  measure  a measure id, used instead of pdf where a measure's documentation is a page of
+           this site and not a PDF
+  label    link text. Default "Markdown"; for a PDF held as several documents,
+           "for AI agents and LLMs: text version, by chapter".
+  before   text printed before the link, only when there is a link
+  after    text printed after the link, only when there is a link
+
+Reads _data/corpus_index.json (refreshed weekly by .github/workflows/sync-corpus-index.yml),
+so the link follows the corpus release tag without a hand edit. A PDF that the corpus holds
+as several documents (the reference documentation, one per chapter) links to the chapter
+list instead: the block corpus_chapters.html prints, on the page named by
+corpus_chapters_page in _config.yml (default /docs/data.html).
+
+The output is one line with no line breaks, so the include can sit in a Markdown table cell.
+{%- endcomment -%}
+{%- assign ctl_index = site.data.corpus_index -%}
+{%- assign ctl_path = nil -%}
+{%- assign ctl_count = 0 -%}
+{%- assign ctl_what = include.pdf | default: include.measure -%}
+{%- if ctl_index and include.measure -%}
+  {%- for ctl_measure in ctl_index.measures -%}
+    {%- if ctl_measure.measure_id == include.measure and ctl_measure.corpus_path -%}
+      {%- assign ctl_path = ctl_measure.corpus_path -%}
+      {%- assign ctl_count = 1 -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- elsif ctl_index and include.pdf -%}
+  {%- assign ctl_needle = "/" | append: include.pdf | replace: " ", "%20" -%}
+  {%- for ctl_doc in ctl_index.documents -%}
+    {%- if ctl_doc.publication_url contains ctl_needle -%}
+      {%- assign ctl_count = ctl_count | plus: 1 -%}
+      {%- unless ctl_path -%}{%- assign ctl_path = ctl_doc.corpus_path -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if ctl_count == 0 -%}
+    {%- for ctl_measure in ctl_index.measures -%}
+      {%- if ctl_measure.doc_url contains ctl_needle and ctl_measure.corpus_path -%}
+        {%- assign ctl_path = ctl_measure.corpus_path -%}
+        {%- assign ctl_count = 1 -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if ctl_count == 1 -%}
+  {%- assign ctl_url = "https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/" | append: ctl_index.corpus_version | append: "/processed/" | append: ctl_index.product | append: "/" | append: ctl_index.release | append: "/" | append: ctl_path | replace: " ", "%20" -%}
+  {{- include.before -}}<a href="{{ ctl_url }}" title="For AI agents and LLMs: {{ ctl_what }} as Markdown, in the BuildStock corpus">{{ include.label | default: "Markdown" }}</a>{{- include.after -}}
+{%- elsif ctl_count > 1 -%}
+  {%- assign ctl_chapters_page = site.corpus_chapters_page | default: "/docs/data.html" -%}
+  {{- include.before -}}<a href="{{ ctl_chapters_page | relative_url }}#text-version-by-chapter">{{ include.label | default: "for AI agents and LLMs: text version, by chapter" }}</a>{{- include.after -}}
+{%- endif -%}

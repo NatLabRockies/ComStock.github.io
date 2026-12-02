@@ -8,6 +8,12 @@ url: https://natlabrockies.github.io
 # Full address of the published site, used to match pages against the BuildStock corpus
 # (_data/corpus_index.json records each document's publication_url on this host).
 live_url: https://natlabrockies.github.io/ComStock.github.io
+# What the per-page pointer for AI agents and LLMs (_includes/corpus_pointer.html) calls
+# this site's main reference PDF.
+corpus_guide_name: reference documentation
+# Page that carries the chapter list of the reference documentation's text version
+# (_includes/corpus_chapters.html); _includes/corpus_text_link.html links to it.
+corpus_chapters_page: /docs/resources/resources.html
 logo: "/assets/images/ComStock_color_hort-transparent.png"
 favicon_ico: "/assets/images/favicon.ico"
 search_enabled: true

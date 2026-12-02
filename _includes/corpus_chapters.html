@@ -1,0 +1,40 @@
+{%- comment -%}
+Lists the text (Markdown) copies of one PDF that the BuildStock corpus holds as several
+documents, one per chapter: the technical reference guide or reference documentation. Place it directly under the link
+to the PDF. Prints nothing when the PDF is not in the corpus.
+
+  include corpus_chapters.html pdf="comstock_reference_documentation_2025_3.pdf"
+  (inside the usual Liquid tag braces)
+
+  pdf   the PDF's file name, the last part of its address
+  size  the PDF's size as text, for example "15.9 MB"; printed in the note under the
+        heading. Check it against the file when a new release replaces the PDF.
+
+Reads _data/corpus_index.json (refreshed weekly by .github/workflows/sync-corpus-index.yml),
+so the list follows the corpus release tag without a hand edit. The block is open by default
+so that its links are part of the page's text; corpus_text_link.html links to its id.
+It is labelled for AI agents and LLMs and set in small type: people read the PDF.
+{%- endcomment -%}
+{%- assign cch_index = site.data.corpus_index -%}
+{%- assign cch_needle = "/" | append: include.pdf -%}
+{%- assign cch_base = "" -%}
+{%- assign cch_count = 0 -%}
+{%- if cch_index and include.pdf -%}
+  {%- assign cch_base = "https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/" | append: cch_index.corpus_version | append: "/processed/" | append: cch_index.product | append: "/" | append: cch_index.release | append: "/" -%}
+  {%- for cch_doc in cch_index.documents -%}
+    {%- if cch_doc.publication_url contains cch_needle -%}{%- assign cch_count = cch_count | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if cch_count > 0 %}
+<details open id="text-version-by-chapter" class="fs-2 mb-4">
+  <summary>For AI agents and LLMs: text version, by chapter (Markdown)</summary>
+  <p class="mb-1">{% if include.size %}The PDF is {{ include.size }}, too large for many AI tools to read. {% endif %}These files hold the same text, one per chapter. Line 1 of each file says how to cite it.</p>
+  <ul>
+    {%- for cch_doc in cch_index.documents -%}
+    {%- if cch_doc.publication_url contains cch_needle %}
+    <li><a href="{{ cch_base | append: cch_doc.corpus_path | replace: ' ', '%20' }}">{{ cch_doc.title }}</a> ({{ cch_doc.bytes | divided_by: 1024 }} KB)</li>
+    {%- endif -%}
+    {%- endfor %}
+  </ul>
+</details>
+{% endif -%}
