@@ -21,14 +21,15 @@ https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/{{ llms_tag }}
 
 ## Start here for AI agents
 
-ComStock's documentation is published in an AI-ready form as the BuildStock corpus: clean, release-tagged Markdown for every page on this site, the reference documentation, and every upgrade-measure report, with a provenance header on line 1 of each file. Read from the corpus rather than scraping this site.
+ComStock's documentation is published in an AI-ready form as the BuildStock corpus: clean, release-tagged Markdown for every page on this site, the reference documentation, and every upgrade-measure report, with a provenance header on line 1 of each file. Read from the corpus rather than scraping this site. The corpus also holds ResStock (housing); use the ComStock folder and the ComStock tag, and do not mix facts across products.
 
-- [Corpus llms.txt](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/llms.txt): the corpus's own discovery file; it names the current release tag
+- [Corpus llms.txt](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/llms.txt): the corpus's own discovery file; it names the current release tag of each product
 - [AGENTS.md](https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/main/AGENTS.md): how to read and cite the corpus
-- [index.json]({{ llms_corpus }}/index.json): every document and measure with its path, status, links, size, and section files
+- [CORPUS_MAP.md]({{ llms_corpus }}/CORPUS_MAP.md): start here; a readable map of every ComStock document with its title, path and top-level sections, the measure to upgrade-id to document routing table, and the known gaps
+- [index.json]({{ llms_corpus }}/index.json): the same contents as data, for a program: every ComStock document and measure with its path, status, links, size, and section files (one line of JSON; parse it, since some page viewers cannot display it)
 - [buildstock-corpus on GitHub](https://github.com/NatLabRockies/buildstock-corpus): the repository
 
-The index.json link above is at the release tag `{{ llms_tag }}`, the ComStock release of the corpus this site is synced to. Tags never move, so read documents at that tag and name it when you cite: `{{ llms_corpus }}/<path>`. The corpus llms.txt and AGENTS.md links use `main`, so they show the newest guidance; the corpus llms.txt names the newest tag.
+The CORPUS_MAP.md and index.json links above are at the release tag `{{ llms_tag }}`, the ComStock release of the corpus this site is synced to. Tags never move, so read documents at that tag and name it when you cite: `{{ llms_corpus }}/<path>`. The corpus llms.txt and AGENTS.md links use `main`, so they show the newest guidance; the corpus llms.txt names the newest tag.
 
 ## Site pages
 
