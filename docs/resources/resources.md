@@ -98,7 +98,7 @@ This document serves as a guide and resource for the methodology and assumptions
 | [ComStock Reference Documentation: 2024 Release 1]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2024_1.pdf %}) | May 2024     | 2024/comstock_amy2018_release_1
 | [ComStock Reference Documentation: Version 1](https://www.nlr.gov/docs/fy23osti/83819.pdf)                                                 | March 2023   | 2023/comstock_amy2018_release_1<br>2023/comstock_amy2018_release_2   |
 
-{% include corpus_chapters.html pdf="comstock_reference_documentation_2025_3.pdf" %}
+{% include corpus_chapters.html pdf="comstock_reference_documentation_2025_3.pdf" size="21.3 MB" %}
 
 </details>
 

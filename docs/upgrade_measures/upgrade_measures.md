@@ -22,6 +22,8 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 
 ## Measure Documentation and Details
 
+**For AI agents and LLMs:** each document in this table is a PDF or a page of this site. The last column links the same document as Markdown in the [BuildStock corpus](https://github.com/NatLabRockies/buildstock-corpus), pinned to a release tag. Line 1 of each file says how to cite it.
+
 | Measure ID | Measure Name and Documentation Link                                                                                                         | Initial Dataset Release* | Text Version for AI Agents and LLMs |
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------|----------------|------|
 | env_0001   | [Exterior Wall Insulation]({{site.baseurl}}{% link docs/upgrade_measures/env_ext_wall_insulation.md%})                                      | 2023 Release 1 | {% include corpus_text_link.html measure="env_0001" %} |

@@ -7,6 +7,8 @@ to the PDF. Prints nothing when the PDF is not in the corpus.
   (inside the usual Liquid tag braces)
 
   pdf   the PDF's file name, the last part of its address
+  size  the PDF's size as text, for example "15.9 MB"; printed in the note under the
+        heading. Check it against the file when a new release replaces the PDF.
 
 Reads _data/corpus_index.json (refreshed weekly by .github/workflows/sync-corpus-index.yml),
 so the list follows the corpus release tag without a hand edit. The block is open by default
@@ -26,6 +28,7 @@ It is labelled for AI agents and LLMs and set in small type: people read the PDF
 {%- if cch_count > 0 %}
 <details open id="text-version-by-chapter" class="fs-2 mb-4">
   <summary>For AI agents and LLMs: text version, by chapter (Markdown)</summary>
+  <p class="mb-1">{% if include.size %}The PDF is {{ include.size }}, too large for many AI tools to read. {% endif %}These files hold the same text, one per chapter. Line 1 of each file says how to cite it.</p>
   <ul>
     {%- for cch_doc in cch_index.documents -%}
     {%- if cch_doc.publication_url contains cch_needle %}
