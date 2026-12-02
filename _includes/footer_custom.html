@@ -5,12 +5,3 @@ site.footer_content, so this file must print it too or the NLR footer text disap
 {% if site.footer_content != nil %}
 <p class="text-small mb-0">{{ site.footer_content }}</p>
 {% endif %}
-{% include corpus_lookup.html %}
-{% if corpus_doc %}
-<p class="text-small mb-0 mt-2">
-  For AI agents and LLMs: <a href="{{ corpus_doc_url }}">this page as Markdown</a>
-  (release <code>{{ corpus_index.corpus_version }}</code>; line 1 says how to cite it).
-  The reference documentation and the upgrade measure reports are PDFs; their text is published the same way.
-  Start at <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>.
-</p>
-{% endif %}

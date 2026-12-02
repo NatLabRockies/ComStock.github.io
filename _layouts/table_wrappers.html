@@ -1,0 +1,34 @@
+---
+layout: vendor/compress
+---
+{%- comment -%}
+Overrides the theme's _layouts/table_wrappers.html, the layout its default.html is nested in.
+It receives the whole rendered page. The two table lines below are the theme's own (unchanged
+there since 2019); keep them, or tables lose their scroll wrapper.
+
+Added here: the pointer for AI agents and LLMs (_includes/corpus_pointer.html), placed inside
+the main content directly under the page's title, on every page, with no line to add to a
+page. The theme has no hook before the page content, and a pointer in the footer is the last
+thing on the page, where tools that shorten a page drop it. Without a title the pointer goes
+at the start of the main content.
+{%- endcomment -%}
+{% assign content_ = content | replace: '<table', '<div class="table-wrapper"><table' %}
+{% assign content_ = content_ | replace: '</table>', '</table></div>' %}
+{%- capture corpus_pointer -%}{%- include corpus_pointer.html -%}{%- endcapture -%}
+{%- assign corpus_pointer = corpus_pointer | strip -%}
+{%- assign cp_marker = 'id="main-content"' -%}
+{%- assign cp_parts = content_ | split: cp_marker -%}
+{%- if corpus_pointer != "" and cp_parts.size == 2 -%}
+  {%- assign cp_after = cp_parts[1] -%}
+  {%- if cp_after contains "</h1>" -%}
+    {%- assign cp_cut = "</h1>" -%}
+  {%- elsif cp_after contains "<main>" -%}
+    {%- assign cp_cut = "<main>" -%}
+  {%- else -%}
+    {%- assign cp_cut = ">" -%}
+  {%- endif -%}
+  {%- assign cp_head = cp_after | split: cp_cut | first -%}
+  {%- assign cp_rest = cp_after | remove_first: cp_head | remove_first: cp_cut -%}
+  {%- assign content_ = cp_parts[0] | append: cp_marker | append: cp_head | append: cp_cut | append: corpus_pointer | append: cp_rest -%}
+{%- endif %}
+{{ content_ }}
