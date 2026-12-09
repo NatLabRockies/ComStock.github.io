@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Add a ComStock Standard Dataset Release to the website.
 
-    python release_tools/add_release.py release_tools/releases/2026_1.yml [--check]
-    python release_tools/add_release.py release_tools/releases/2026_1.yml --manual-crosswalk
-    python release_tools/add_release.py release_tools/releases/2026_1.yml --weather amy2018,tmy3
+    python release_tools/add_release.py 2026_1 --publication-date "Mar. 2027" --weather amy2018,tmy3
+        [--check] [--manual-crosswalk]
 
 Edits, in place:
   docs/data.md                               one new column per weather year
@@ -13,6 +12,13 @@ Then runs add_reference_doc.py, which does nothing if the reference PDF is not t
 Both tables stay plain Markdown on purpose. The BuildStock corpus reads them from the
 Markdown source: it parses the measures table (id | linked name | initial release) and
 removes Liquid tags from other pages, so a templated table would vanish from the corpus.
+
+New measures are found automatically: every measure with an upgrade id in this release's
+crosswalk column that is not yet on the Upgrade Measures page. Each gets a row titled from the
+crosswalk, with no documentation link yet ("expected soon"). To set a title or link, or to mark
+a pre-publication draft, add it under 'new_measures' in an optional release file,
+release_tools/releases/<release>.yml. The same file can hold other settings (see
+release_template.yml); everything on the command line takes priority.
 
 Weather years: --weather (comma-separated, such as amy2018,amy2012,tmy3) decides which
 datasets the release has, one table column each, in the order given. Without it, the
@@ -52,7 +58,9 @@ VIEWS = {
     "by_puma_south": "by_state_south_vu",
     "by_puma_west": "by_state_west_vu",
 }
-ID_RE = re.compile(r"\b(?:env|hvac|ltg|ppl|gen|dr|pkg)_\d{4}\b")
+ID_RE = re.compile(r"\b[a-z]+_\d{4}\b")
+# Order of measure categories in the table. A category not listed goes at the bottom.
+PREFIXES = ["env", "hvac", "ltg", "ppl", "gen", "dr", "pkg"]
 
 
 class ReleaseError(Exception):
@@ -76,16 +84,33 @@ def cells(line):
 
 # ---------------------------------------------------------------- release file
 
-def load_release(path):
-    spec = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(spec, dict):
-        raise ReleaseError("The release file is empty or not valid.")
-    for key in ("release", "publication_date"):
-        if not spec.get(key):
-            raise ReleaseError(f"The release file is missing '{key}'.")
-    spec["release"] = str(spec["release"])
+def load_release(root, release, publication_date=None):
+    """Settings from release_tools/releases/<release>.yml if it exists, else just the id.
+    `release` may also be the path of a release file."""
+    release = str(release)
+    if release.endswith((".yml", ".yaml")):
+        path = Path(release)
+    else:
+        path = root / "release_tools" / "releases" / f"{release}.yml"
+    spec = {}
+    if path.is_file():
+        spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if not isinstance(spec, dict):
+            raise ReleaseError(f"{path.name} is not a valid release file.")
+    elif release.endswith((".yml", ".yaml")):
+        raise ReleaseError(f"Release file not found: {release}")
+    else:
+        spec["release"] = release
+    spec["release"] = str(spec.get("release") or "")
     if not re.fullmatch(r"\d{4}_\d+", spec["release"]):
-        raise ReleaseError("'release' must look like \"2026_1\" (keep the quotes).")
+        raise ReleaseError("The release must look like 2026_1.")
+    if not release.endswith((".yml", ".yaml")) and spec["release"] != release:
+        raise ReleaseError(f"{path.name} says release {spec['release']}, not {release}.")
+    if publication_date:
+        spec["publication_date"] = publication_date.strip()
+    if not spec.get("publication_date"):
+        raise ReleaseError("Give the publication date, for example \"Mar. 2027\" "
+                           "(--publication-date, or the workflow form).")
     spec["datasets"] = spec.get("datasets") or []
     for ds in spec["datasets"]:
         if not re.fullmatch(r"amy\d{4}|tmy3", str(ds.get("weather", ""))):
@@ -146,7 +171,8 @@ def get_crosswalk(root, spec, manual):
 
 
 def read_crosswalk(spec, raw):
-    """Measure ids in this release, from the crosswalk CSV."""
+    """(measures in this release as {id: documentation name}, {id: earlier releases it is in}),
+    from the crosswalk CSV."""
     year, num = spec["release"].split("_")
     try:
         rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
@@ -158,13 +184,21 @@ def read_crosswalk(spec, raw):
     columns = [c for c in rows[0] if c and pattern.match(c)]
     if not columns:
         raise ReleaseError(f"No '{year}..release_{num}_upgrade_id' column in the crosswalk.")
-    included, problems = set(), []
+    older = [c for c in rows[0] if c and c.endswith("_upgrade_id") and c not in columns]
+    included, problems, earlier = {}, [], {}
+    for row in rows:
+        mid = (row["measure_id"] or "").strip()
+        if mid and any((row[c] or "").strip() for c in older):
+            earlier[mid] = [re.sub(r"^(\d{4})_.*release_(\d+)_upgrade_id$", r"\1_\2", c)
+                            for c in older if (row[c] or "").strip()]
     for column in columns:
         used = {}
         for row in rows:
             mid, uid = (row["measure_id"] or "").strip(), (row[column] or "").strip()
             if mid and uid:
-                included.add(mid)
+                if not re.fullmatch(r"[a-z]+_\d{4}", mid):
+                    raise ReleaseError(f"Unexpected measure id in the crosswalk: {mid!r}")
+                included[mid] = (row.get("measure_documentation_name") or "").strip()
                 used.setdefault(uid, []).append(mid)
         for uid, mids in used.items():
             if len(mids) > 1:
@@ -173,7 +207,7 @@ def read_crosswalk(spec, raw):
         raise ReleaseError(
             "The crosswalk gives one upgrade id to several measures:\n" + "\n".join(problems)
             + "\nFix the CSV, or if intended set allow_duplicate_upgrade_ids: true.")
-    return included
+    return included, earlier
 
 
 # ----------------------------------------------------------------- data page
@@ -296,42 +330,56 @@ def measure_row(root, measure, spec, ref_number):
     return f"| {mid:<10} | {link} | {year} Release {num} | {include} |", reference
 
 
-def update_measures_page(root, text, spec, included):
+def rank(mid):
+    prefix = mid.split("_")[0]
+    return PREFIXES.index(prefix) if prefix in PREFIXES else len(PREFIXES)
+
+
+def update_measures_page(root, text, spec, included, earlier):
+    """(new text, the measures added). `included` is {id: crosswalk name}."""
     lines = text.split("\n")
     on_page = table_ids(lines)
-    new = spec.get("new_measures") or []
-    for m in new:
-        if not m.get("id") or not m.get("title") or not ID_RE.fullmatch(m["id"]):
-            raise ReleaseError(f"Each new measure needs a valid 'id' and a 'title': {m}")
-    listed = [m["id"] for m in new]
-    expected = included - set(on_page)
+    overrides = {}
+    for m in spec.get("new_measures") or []:
+        if not m.get("id") or not ID_RE.fullmatch(m["id"]):
+            raise ReleaseError(f"Each entry in new_measures needs a valid 'id': {m}")
+        if m["id"] in overrides:
+            raise ReleaseError(f"{m['id']} is listed twice in new_measures.")
+        overrides[m["id"]] = m
+    new_ids = sorted((set(included) - set(on_page)), key=lambda i: (rank(i), i))
     problems = []
-    if expected - set(listed):
-        problems.append("In the crosswalk but not on the page or in new_measures: "
-                        + ", ".join(sorted(expected - set(listed))))
-    if set(listed) - included:
-        problems.append("In new_measures but not in this release's crosswalk column: "
-                        + ", ".join(sorted(set(listed) - included)))
-    if set(listed) & set(on_page):
-        problems.append("Already on the page: " + ", ".join(sorted(set(listed) & set(on_page))))
-    if len(set(listed)) != len(listed):
-        problems.append("A measure is listed twice in new_measures.")
+    for mid in overrides:
+        if mid in on_page:
+            problems.append(f"{mid} in new_measures is already on the page.")
+        elif mid not in included:
+            problems.append(f"{mid} in new_measures is not in this release's crosswalk column.")
+    new = []
+    for mid in new_ids:
+        m = dict(overrides.get(mid) or {})
+        m["id"] = mid
+        m["title"] = (m.get("title") or included[mid]).strip()
+        if not m["title"]:
+            problems.append(f"{mid} has no name in the crosswalk; give a title under new_measures.")
+        elif "|" in m["title"]:
+            problems.append(f"{mid}: the title cannot contain '|'.")
+        new.append(m)
     if problems:
         raise ReleaseError("\n".join(problems))
+    for m in new:
+        if m["id"] in earlier:
+            print(f"WARNING: {m['id']} is not on the page but has upgrade ids in earlier releases "
+                  f"({', '.join(earlier[m['id']])}); its 'Initial Dataset Release' may be wrong.")
 
     refs = [int(n) for n in re.findall(r"^\[(\d+)\]:", text, re.MULTILINE)]
     next_ref = max(refs, default=1) + 1
     definitions = []
-    prefixes = ["env", "hvac", "ltg", "ppl", "gen", "dr", "pkg"]
-    for m in sorted(new, key=lambda m: (prefixes.index(m["id"].split("_")[0]), m["id"])):
+    for m in new:
         row, reference = measure_row(root, m, spec, next_ref)
         if reference:
             definitions.append(reference)
             next_ref += 1
         # After the last row of the same or an earlier category.
-        rank = prefixes.index(m["id"].split("_")[0])
-        after = max(i for mid, i in table_ids(lines).items()
-                    if prefixes.index(mid.split("_")[0]) <= rank)
+        after = max(i for mid, i in table_ids(lines).items() if rank(mid) <= rank(m["id"]))
         lines.insert(after + 1, row)
 
     text = "\n".join(lines)
@@ -341,7 +389,7 @@ def update_measures_page(root, text, spec, included):
         raise ReleaseError("Crosswalk link definition [1] not found on the measures page.")
     if definitions:
         text = text.rstrip("\n") + "\n" + "\n".join(definitions) + "\n"
-    return text
+    return text, new
 
 
 # ------------------------------------------------------------------------ main
@@ -362,18 +410,19 @@ def apply_weather(spec, weather):
                            "or list 'datasets' in the release file.")
 
 
-def run(root, release_file, check_only=False, manual_crosswalk=False, weather=None):
-    spec = load_release(release_file)
+def run(root, release, check_only=False, manual_crosswalk=False, weather=None,
+        publication_date=None):
+    spec = load_release(root, release, publication_date)
     apply_weather(spec, weather)
     spec["crosswalk"] = spec.get("crosswalk") or default_crosswalk_path(spec)
     if not spec["crosswalk"].startswith("assets/files/") or not spec["crosswalk"].endswith(".csv"):
         raise ReleaseError("'crosswalk' must be a CSV in assets/files/.")
     raw, crosswalk_note = get_crosswalk(root, spec, manual_crosswalk)
-    included = read_crosswalk(spec, raw)
+    included, earlier = read_crosswalk(spec, raw)
     data, data_eol = read(root / DATA_PAGE)
     measures, measures_eol = read(root / MEASURES_PAGE)
     new_data = update_data_page(data, spec, len(included))
-    new_measures = update_measures_page(root, measures, spec, included)
+    new_measures, added = update_measures_page(root, measures, spec, included, earlier)
     if not check_only:
         if not manual_crosswalk:
             (root / spec["crosswalk"]).write_bytes(raw)
@@ -381,8 +430,13 @@ def run(root, release_file, check_only=False, manual_crosswalk=False, weather=No
         write(root / MEASURES_PAGE, new_measures, measures_eol)
     verb = "Checks passed for" if check_only else "Added"
     print(f"{verb} ComStock {spec['release']}: {len(spec['datasets'])} dataset column(s), "
-          f"{len(spec.get('new_measures') or [])} new measure(s), "
+          f"{len(added)} new measure(s), "
           f"{len(included)} upgrades available. Crosswalk: {crosswalk_note}.")
+    for m in added:
+        print(f"  new: {m['id']}  {m['title']}  [{'documentation: ' + m['doc'] if m.get('doc') else 'no documentation link yet'}]")
+    if added:
+        print("New measure titles come from the crosswalk and have no documentation link: "
+              "edit those rows when the documents are ready.")
     print("Before merging: click every Data Viewer and OEDI link in the new column(s), and add "
           "any dataset notices by hand.")
     if not check_only:
@@ -392,7 +446,8 @@ def run(root, release_file, check_only=False, manual_crosswalk=False, weather=No
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("release_file")
+    parser.add_argument("release", help="release, such as 2026_1")
+    parser.add_argument("--publication-date", help='as shown on the Data page, e.g. "Mar. 2027"')
     parser.add_argument("--check", action="store_true", help="validate only; write nothing")
     parser.add_argument("--weather", help="weather years in this release, comma-separated, "
                         "such as amy2018,amy2012,tmy3 (overrides 'datasets' in the release file)")
@@ -401,7 +456,8 @@ def main():
                              "downloading it from OEDI (for when OEDI does not have it yet)")
     args = parser.parse_args()
     try:
-        run(Path(__file__).resolve().parent.parent, args.release_file, args.check, args.manual_crosswalk, args.weather)
+        run(Path(__file__).resolve().parent.parent, args.release, args.check,
+            args.manual_crosswalk, args.weather, args.publication_date)
     except (ReleaseError, OSError, yaml.YAMLError) as error:
         sys.exit(f"ERROR: {error}")
 
