@@ -63,6 +63,9 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 | hvac_0029  | [Variable Speed Pumps](https://docs.nlr.gov/docs/fy26osti/98223.pdf)                                                                        | 2025 Release 3 | {% include corpus_text_link.html pdf="98223.pdf" %} |
 | hvac_0030  | [Thermostat Setbacks During Unoccupied Periods](https://docs.nlr.gov/docs/fy26osti/98346.pdf)                                               | 2025 Release 3 | {% include corpus_text_link.html pdf="98346.pdf" %} |
 | hvac_0031  | [Fan Static Pressure Reset for Multizone VAV Systems](https://docs.nlr.gov/docs/fy26osti/98345.pdf)                                         | 2025 Release 3 | {% include corpus_text_link.html pdf="98345.pdf" %} |
+| hvac_0032  | Standard Performance Heat Pump Rooftop Unit with Original Heating Fuel Backup** | 2026 Release 1 |  |
+| hvac_0033  | Commercial HVAC Challenge Heat Pump Rooftop Unit, 2027 Specification, with Original Heating Fuel Backup** | 2026 Release 1 |  |
+| hvac_0034  | Commercial HVAC Challenge Heat Pump Rooftop Unit, Typical Performance, with Original Heating Fuel Backup** | 2026 Release 1 |  |
 | ltg_0001   | [LED Lighting](https://www.nlr.gov/docs/fy24osti/86100.pdf)                                                                                 | 2023 Release 1 | {% include corpus_text_link.html pdf="86100.pdf" %} |
 | ltg_0002   | [Lighting Controls](https://docs.nlr.gov/docs/fy26osti/96597.pdf)                                                                           | 2025 Release 2 | {% include corpus_text_link.html pdf="96597.pdf" %} |
 | ppl_0001   | [Electric Cooking Equipment](https://www.nlr.gov/docs/fy24osti/89130.pdf)                                                                   | 2024 Release 1 | {% include corpus_text_link.html pdf="89130.pdf" %} |
@@ -90,6 +93,7 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 | pkg_0010   | [Geothermal Heat Pumps + High-Efficiency Envelope Package](https://docs.nlr.gov/docs/fy25osti/95005.pdf)                                    | 2025 Release 1 | {% include corpus_text_link.html pdf="95005.pdf" %} |
 | pkg_0011   | [Geothermal Heat Pumps + High-Efficiency Envelope + LED Lighting Package](https://docs.nlr.gov/docs/fy25osti/95009.pdf)                     | 2025 Release 1 | {% include corpus_text_link.html pdf="95009.pdf" %} |
 | pkg_0012   | [Photovoltaics With 40% Rooftop Coverage With Roof Insulation](https://docs.nlr.gov/docs/fy27osti/99409.pdf)                                | 2025 Release 2 | {% include corpus_text_link.html pdf="99409.pdf" %} |
+| ref_0001   | Commercial Refrigeration Equipment Upgrade** | 2026 Release 1 |  |
 
 *Measures are included in the initial dataset release and all subsequent releases<br>**Measure documentation expected soon<br>+ Pre-publication version is available, publication expected soon
 
@@ -107,7 +111,7 @@ Note: Webinars are not held for every ComStock dataset release.
 | 2023 Release 1  | [Recording](https://www.youtube.com/watch?v=7BHQfk6kvso) | [Slides](https://www.nlr.gov/docs/fy23osti/85853.pdf) |
 
 
-[1]:../../assets/files/measure_name_crosswalk_2025_3.csv
+[1]:../../assets/files/measure_name_crosswalk_2026_1.csv
 [8]:../../assets/files/ComStock Measure Doc_HP RTU Higher Compressor Lockout.pdf
 [9]:../../assets/files/ComStock Measure Doc_PV with Battery Storage.pdf
 [10]:../../assets/files/ComStock Measure Doc_Lighting Control for Emission Reduction.pdf
