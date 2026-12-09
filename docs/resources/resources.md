@@ -66,6 +66,7 @@ These documents provide explanations focusing on the *how* and *why* of various 
 - [2025 Release 3: California Service Water Heating]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_ca_swh_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: Heat Pump and Envelope Package Naming]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_packages_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: Supply Fan Motor Efficiency in Older HVAC Systems]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md %})<span class="label label-blue">NEW</span>
+- [2024 Release 1 -- 2026 Release 1: Underestimated Electricity Bills in Retail Choice States]({{  site.baseurl  }}{% link docs/resources/explanations/2024_release_1_thru_2026_release_1_retail_choice_electricity_bills_known_issue.md %})<span class="label label-blue">NEW</span>
 
 
 ## Training Videos

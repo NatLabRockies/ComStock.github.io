@@ -19,6 +19,7 @@ Each dataset release is introduced with a webinar presentation. Access the webin
 ComStock dataset releases are summarized in the following table with links for accessing the aggregate results.
 
 **<span style="color:red">DATASET NOTICES</span>**
+- In ComStock 2024 Release 1 thru 2026 Release 1, electricity bill results are too low for commercial buildings in retail choice states. See the [known issue documentation]({{  site.baseurl  }}{% link docs/resources/explanations/2024_release_1_thru_2026_release_1_retail_choice_electricity_bills_known_issue.md %}) for more information.
 - In ComStock 2025 Releases 1, 2 and 3, a postprocessing error counted some buildings two or three times in the published results, overstating the number of buildings, floor area, and energy consumption by about 5–6% nationally. See the [known issue documentation]({{  site.baseurl  }}{% link docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md %}) for more information.
 - In ComStock 2025 Release 3, small supply fans in buildings with older HVAC systems were modeled with a motor efficiency that is too low. See the [known issue documentation]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md %}) for more information.
 - In ComStock 2025 Release 3, service water heating was not modeled in any California buildings. See the [known issue documentation]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_ca_swh_known_issue.md %}) for more information.
