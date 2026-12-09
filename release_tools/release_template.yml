@@ -1,0 +1,29 @@
+# Copy to release_tools/releases/<release>.yml (for example 2026_1.yml) and fill in.
+
+release: "2026_1"              # year_number, in quotes
+publication_date: "Mar. 2027"  # shown as written
+
+# The crosswalk (measure_name_crosswalk.csv) is downloaded from OEDI and saved as
+# assets/files/measure_name_crosswalk_<release>.csv. If OEDI does not have it yet, add the CSV
+# there yourself and run with --manual-crosswalk (workflow: tick "manual crosswalk").
+# It sets "Upgrades Available" and which measures must be listed below.
+
+# One entry per weather year. Each becomes a column, in this order, left of older releases.
+# When running the workflow, the weather check boxes replace this list (the entries below
+# are still used for their data_viewer settings). On the command line use --weather.
+datasets:
+  - weather: amy2018
+    data_viewer: default        # or: none
+    # To override or remove single links, use this instead of 'default':
+    # data_viewer:
+    #   by_state: https://comstock.nlr.gov/dataviewer/?datasetName=...
+    #   by_puma_west: null      # shows "Unavailable: by_puma_west"
+
+# Only measures that are new in this release. Use [] if there are none.
+new_measures:
+  - id: hvac_0032
+    title: Example Measure Name
+    # One of: https PDF link | assets/files/Name.pdf | docs/upgrade_measures/page.md
+    # Leave empty if documentation is not ready ("expected soon").
+    doc:
+    pre_publication: false      # true adds the "+" marker
