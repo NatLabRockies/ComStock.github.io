@@ -62,6 +62,7 @@ These documents provide explanations focusing on the *how* and *why* of various 
 - [2024 Release 2: Metadata and Annual Results Aggregate File Discrepancy]({{  site.baseurl  }}{% link docs/resources/explanations/aggregate_file_discrepancy_known_issue.md %})
 - [2025 Release 2: Geothermal Heat Pump and Demand Flexibility Package Naming]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_2_packages_known_issue.md %})
 - [2025 Release 2: Hawaii AMY2012 Weather Files]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_2_hi_known_issue.md %})
+- [2025 Releases 1, 2, and 3: Overstated Building Weights]({{  site.baseurl  }}{% link docs/resources/explanations/2025_releases_1_2_3_building_weights_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: California Service Water Heating]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_ca_swh_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: Heat Pump and Envelope Package Naming]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_packages_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: Supply Fan Motor Efficiency in Older HVAC Systems]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md %})<span class="label label-blue">NEW</span>
