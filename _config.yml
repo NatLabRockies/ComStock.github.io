@@ -30,6 +30,7 @@ plugins:
 # Working notes, never published with the site.
 exclude:
   - PLAN.md
+  - release_tools
 
 footer_content:
   The National Laboratory of the Rockies is a national laboratory of the

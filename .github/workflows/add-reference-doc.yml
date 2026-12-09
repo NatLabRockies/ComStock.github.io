@@ -1,0 +1,45 @@
+# Lists a new reference documentation PDF on the website, on the branch it was pushed to.
+# See release_tools/README.md. Nothing is published until a person merges that branch.
+
+name: Add reference documentation
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["assets/files/comstock_reference_documentation_*.pdf"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-reference-doc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse to run on main
+        if: github.ref_name == github.event.repository.default_branch
+        run: |
+          echo "ERROR: run this on a branch, not on main." >&2
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - run: python release_tools/add_reference_doc.py
+
+      - name: Commit to this branch, if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/resources/resources.md index.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "List new ComStock reference documentation"
+            git push
+          fi

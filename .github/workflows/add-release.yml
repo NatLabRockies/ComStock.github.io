@@ -1,0 +1,89 @@
+# Adds a dataset release to the Data and Upgrade Measures tables (and the reference
+# documentation, if its PDF is there) on the chosen branch.
+# See release_tools/README.md. Nothing is published until a person merges that branch.
+
+name: Add dataset release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release, for example 2026_1"
+        required: true
+        type: string
+      amy2018:
+        description: "Weather: amy2018"
+        type: boolean
+        default: false
+      amy2012:
+        description: "Weather: amy2012"
+        type: boolean
+        default: false
+      tmy3:
+        description: "Weather: tmy3"
+        type: boolean
+        default: false
+      other_weather:
+        description: "Other weather years, comma-separated (for example amy2020)"
+        required: false
+        type: string
+      manual_crosswalk:
+        description: "Use the crosswalk CSV already in assets/files/ instead of downloading it from OEDI"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  add-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse to run on main
+        if: github.ref_name == github.event.repository.default_branch
+        run: |
+          echo "ERROR: run this on your release branch, not on main." >&2
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Update the tables
+        env:
+          RELEASE: ${{ inputs.release }}
+          MANUAL: ${{ inputs.manual_crosswalk }}
+          AMY2018: ${{ inputs.amy2018 }}
+          AMY2012: ${{ inputs.amy2012 }}
+          TMY3: ${{ inputs.tmy3 }}
+          OTHER_WEATHER: ${{ inputs.other_weather }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$RELEASE" =~ ^[0-9]{4}_[0-9]+$ ]]; then
+            echo "ERROR: release must look like 2026_1" >&2
+            exit 1
+          fi
+          args=()
+          if [ "$MANUAL" = "true" ]; then args+=(--manual-crosswalk); fi
+          weather=""
+          if [ "$AMY2018" = "true" ]; then weather="$weather,amy2018"; fi
+          if [ "$AMY2012" = "true" ]; then weather="$weather,amy2012"; fi
+          if [ "$TMY3" = "true" ]; then weather="$weather,tmy3"; fi
+          weather="$weather,$OTHER_WEATHER"
+          args+=(--weather "$weather")
+          python release_tools/add_release.py "release_tools/releases/$RELEASE.yml" "${args[@]}"
+
+      - name: Commit to this branch
+        env:
+          RELEASE: ${{ inputs.release }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/files/measure_name_crosswalk_*.csv docs/data.md docs/upgrade_measures/upgrade_measures.md docs/resources/resources.md index.md
+          git commit -m "Add ComStock $RELEASE to Data and Upgrade Measures pages"
+          git push
