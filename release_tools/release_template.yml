@@ -1,25 +1,15 @@
-# Copy to release_tools/releases/<release>.yml (for example 2026_1.yml) and fill in.
+# OPTIONAL. Most releases need no release file: the workflow form (or command-line options)
+# gives the release, publication date, weather years and crosswalk source, and new measures
+# are found automatically from the crosswalk.
+#
+# Use this file only to improve new measure rows. Copy it to
+# release_tools/releases/<release>.yml (for example 2026_1.yml), keep what you need, and commit
+# it to your branch before running the workflow. Anything on the form or command line wins.
 
-release: "2026_1"              # year_number, in quotes
-publication_date: "Mar. 2027"  # shown as written
+release: "2026_1"              # must match the release you run
 
-# The crosswalk (measure_name_crosswalk.csv) is downloaded from OEDI and saved as
-# assets/files/measure_name_crosswalk_<release>.csv. If OEDI does not have it yet, add the CSV
-# there yourself and run with --manual-crosswalk (workflow: tick "manual crosswalk").
-# It sets "Upgrades Available" and which measures must be listed below.
-
-# One entry per weather year. Each becomes a column, in this order, left of older releases.
-# When running the workflow, the weather check boxes replace this list (the entries below
-# are still used for their data_viewer settings). On the command line use --weather.
-datasets:
-  - weather: amy2018
-    data_viewer: default        # or: none
-    # To override or remove single links, use this instead of 'default':
-    # data_viewer:
-    #   by_state: https://comstock.nlr.gov/dataviewer/?datasetName=...
-    #   by_puma_west: null      # shows "Unavailable: by_puma_west"
-
-# Only measures that are new in this release. Use [] if there are none.
+# Only measures that are new in this release, and only to override what the script finds.
+# Without an entry, a new measure is titled from the crosswalk and has no documentation link.
 new_measures:
   - id: hvac_0032
     title: Example Measure Name
@@ -27,3 +17,14 @@ new_measures:
     # Leave empty if documentation is not ready ("expected soon").
     doc:
     pre_publication: false      # true adds the "+" marker
+
+# Per-dataset Data Viewer links. Weather years themselves come from the form or --weather.
+# datasets:
+#   - weather: amy2012
+#     data_viewer: none         # or list links; see the README
+#   - weather: amy2018
+#     data_viewer:
+#       by_puma_west: null      # shows "Unavailable: by_puma_west"
+
+# Only if you must keep duplicate upgrade ids in the crosswalk (normally fix the CSV):
+# allow_duplicate_upgrade_ids: true

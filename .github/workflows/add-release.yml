@@ -11,6 +11,10 @@ on:
         description: "Release, for example 2026_1"
         required: true
         type: string
+      publication_date:
+        description: "Publication date as shown on the Data page, for example Mar. 2027"
+        required: true
+        type: string
       amy2018:
         description: "Weather: amy2018"
         type: boolean
@@ -58,6 +62,7 @@ jobs:
         env:
           RELEASE: ${{ inputs.release }}
           MANUAL: ${{ inputs.manual_crosswalk }}
+          PUBLICATION_DATE: ${{ inputs.publication_date }}
           AMY2018: ${{ inputs.amy2018 }}
           AMY2012: ${{ inputs.amy2012 }}
           TMY3: ${{ inputs.tmy3 }}
@@ -68,7 +73,7 @@ jobs:
             echo "ERROR: release must look like 2026_1" >&2
             exit 1
           fi
-          args=()
+          args=(--publication-date "$PUBLICATION_DATE")
           if [ "$MANUAL" = "true" ]; then args+=(--manual-crosswalk); fi
           weather=""
           if [ "$AMY2018" = "true" ]; then weather="$weather,amy2018"; fi
@@ -76,7 +81,7 @@ jobs:
           if [ "$TMY3" = "true" ]; then weather="$weather,tmy3"; fi
           weather="$weather,$OTHER_WEATHER"
           args+=(--weather "$weather")
-          python release_tools/add_release.py "release_tools/releases/$RELEASE.yml" "${args[@]}"
+          python release_tools/add_release.py "$RELEASE" "${args[@]}"
 
       - name: Commit to this branch
         env:

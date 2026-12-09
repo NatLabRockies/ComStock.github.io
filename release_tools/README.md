@@ -6,39 +6,55 @@ The script adds the new release to the **Data** page table and its new measures 
 ## In the browser (nothing to install)
 
 1. On GitHub, create a branch from `main`, named for the release (for example `sdr_2026_1`).
-2. If you have any measure PDFs that are not on nlr.gov, upload them to `assets/files/` on that branch.
+2. If you have measure PDFs that are not on nlr.gov, upload them to `assets/files/` on that branch.
    (The crosswalk is downloaded from OEDI for you; see below.)
-3. On that branch, copy `release_template.yml` to `release_tools/releases/2026_1.yml` and fill it in.
-4. Go to **Actions > Add dataset release > Run workflow**. Pick your branch under
-   "Use workflow from" and enter the release (`2026_1`). Tick the weather years in the release (amy2018, amy2012, tmy3, or type others such as
-   `amy2020` in "other weather years"). Leave "manual crosswalk" unticked.
-5. When it finishes, open a pull request from your branch into `main`.
-6. Review the diff, click every new link, then merge.
+3. Go to **Actions > Add dataset release > Run workflow**. Pick your branch under
+   "Use workflow from", then fill in:
+   - the release (`2026_1`) and publication date (`Mar. 2027`)
+   - the weather years: tick amy2018, amy2012, tmy3, or type others (such as `amy2020`)
+     under "other weather years"
+   - "manual crosswalk": leave unticked unless OEDI does not have the crosswalk yet
+4. When it finishes, open a pull request from your branch into `main`.
+5. Review the diff, click every new link, then merge.
 
 If the run fails, its log has a line starting `ERROR:` that says what to fix.
 The workflow appears in the Actions tab only after it has been merged into `main`.
 
+## New measures
+
+Found automatically: every measure with an upgrade id in the new release's crosswalk column
+that is not yet on the Upgrade Measures page gets a row, titled from the crosswalk, with
+"2026 Release 1" as its initial release and no documentation link ("expected soon").
+The run's log lists them. Crosswalk names can differ from the published titles (for example
+`Code_Envelope`), so check each new row in the pull request.
+
+To set a proper title, a documentation link or the pre-publication `+` marker up front, copy
+`release_template.yml` to `release_tools/releases/2026_1.yml` on your branch and fill in
+`new_measures` before running. Otherwise edit the rows after the run. The script warns if a
+"new" measure already has upgrade ids in older releases, which would mean it is missing from
+the page for another reason.
+
 ## On your computer
 
     pip install pyyaml
-    python release_tools/add_release.py release_tools/releases/2026_1.yml --check
-    python release_tools/add_release.py release_tools/releases/2026_1.yml   # add --manual-crosswalk if needed
+    python release_tools/add_release.py 2026_1 --publication-date "Mar. 2027" --weather amy2018,tmy3 --check
+    python release_tools/add_release.py 2026_1 --publication-date "Mar. 2027" --weather amy2018,tmy3
 
-To redo a run, first restore `docs/data.md`, `docs/upgrade_measures/upgrade_measures.md`,
-`docs/resources/resources.md` and `index.md`.
+Add `--manual-crosswalk` if needed. To redo a run, first restore `docs/data.md`,
+`docs/upgrade_measures/upgrade_measures.md`, `docs/resources/resources.md` and `index.md`.
 
 ## Weather years
 
 Each weather year becomes one column on the Data page, in the order amy2018, amy2012, tmy3,
 then any others you type. The workflow's check boxes override the `datasets` list in the
-release file, which is still used for per-dataset `data_viewer` settings. They also decide where
+optional release file, which is still used for per-dataset `data_viewer` settings. They also decide where
 the crosswalk is downloaded from. If you tick none, the release file's list is used. On the
 command line: `--weather amy2018,amy2012`.
 
 ## The measure crosswalk
 
 By default the script downloads `measure_name_crosswalk.csv` from the release's folder on OEDI
-(`.../<year>/comstock_<weather>_release_<number>/`, trying each dataset in the release file in
+(`.../<year>/comstock_<weather>_release_<number>/`, trying each chosen weather year in
 order) and saves it as `assets/files/measure_name_crosswalk_<year>_<number>.csv`.
 
 If it is not on OEDI yet, the run stops and says so. Add the CSV to `assets/files/` under that
