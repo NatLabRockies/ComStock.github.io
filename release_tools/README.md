@@ -25,7 +25,8 @@ The workflow appears in the Actions tab only after it has been merged into `main
 Found automatically: every measure with an upgrade id in the new release's crosswalk column
 that is not yet on the Upgrade Measures page gets a row, titled from the crosswalk, with
 "2026 Release 1" as its initial release and no documentation link ("expected soon").
-The run's log lists them. Crosswalk names can differ from the published titles (for example
+Rows go with their own category (`env_`, `hvac_`, ...), and the categories keep the order they
+have in the crosswalk. The run's log lists them. Crosswalk names can differ from the published titles (for example
 `Code_Envelope`), so check each new row in the pull request.
 
 To set a proper title, a documentation link or the pre-publication `+` marker up front, copy

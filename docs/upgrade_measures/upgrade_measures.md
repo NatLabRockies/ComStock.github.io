@@ -69,6 +69,7 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 | ltg_0001   | [LED Lighting](https://www.nlr.gov/docs/fy24osti/86100.pdf)                                                                                 | 2023 Release 1 | {% include corpus_text_link.html pdf="86100.pdf" %} |
 | ltg_0002   | [Lighting Controls](https://docs.nlr.gov/docs/fy26osti/96597.pdf)                                                                           | 2025 Release 2 | {% include corpus_text_link.html pdf="96597.pdf" %} |
 | ppl_0001   | [Electric Cooking Equipment](https://www.nlr.gov/docs/fy24osti/89130.pdf)                                                                   | 2024 Release 1 | {% include corpus_text_link.html pdf="89130.pdf" %} |
+| ref_0001   | Commercial Refrigeration Equipment Upgrade** | 2026 Release 1 |  |
 | gen_0001   | [Photovoltaics With 40% Rooftop Coverage](https://docs.nlr.gov/docs/fy25osti/95004.pdf)                                                     | 2025 Release 1 | {% include corpus_text_link.html pdf="95004.pdf" %} |
 | gen_0002   | [Photovoltaics With 40% Rooftop Coverage and Battery Storage][9]                                                                            | 2025 Release 2 | {% include corpus_text_link.html pdf="ComStock Measure Doc_PV with Battery Storage.pdf" %} |
 | dr_0001    | [Thermostat Control for Load Shedding](https://www.nlr.gov/docs/fy24osti/89340.pdf)                                                         | 2024 Release 1 | {% include corpus_text_link.html pdf="89340.pdf" %} |
@@ -93,7 +94,6 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 | pkg_0010   | [Geothermal Heat Pumps + High-Efficiency Envelope Package](https://docs.nlr.gov/docs/fy25osti/95005.pdf)                                    | 2025 Release 1 | {% include corpus_text_link.html pdf="95005.pdf" %} |
 | pkg_0011   | [Geothermal Heat Pumps + High-Efficiency Envelope + LED Lighting Package](https://docs.nlr.gov/docs/fy25osti/95009.pdf)                     | 2025 Release 1 | {% include corpus_text_link.html pdf="95009.pdf" %} |
 | pkg_0012   | [Photovoltaics With 40% Rooftop Coverage With Roof Insulation](https://docs.nlr.gov/docs/fy27osti/99409.pdf)                                | 2025 Release 2 | {% include corpus_text_link.html pdf="99409.pdf" %} |
-| ref_0001   | Commercial Refrigeration Equipment Upgrade** | 2026 Release 1 |  |
 
 *Measures are included in the initial dataset release and all subsequent releases<br>**Measure documentation expected soon<br>+ Pre-publication version is available, publication expected soon
 
