@@ -24,6 +24,8 @@ ComStock asks and answers two questions: **(1) How is energy used in the U.S. bu
 
 [Upgrade Measures]({{site.baseurl}}{% link docs/upgrade_measures/upgrade_measures.md %}){: .btn .btn-uo .white-text} &mdash; For details about upgrade measures and packages, including modeling methodology, assumptions, relevant ComStock baseline features, and observations from results, visit the [Upgrade Measures page]({{  site.baseurl  }}{% link docs/upgrade_measures/upgrade_measures.md %}).
 
+[Known Issues]({{ site.baseurl }}{% link docs/known_issues.md %}){: .btn .btn-uo .white-text} &mdash; For a summary of known issues in published ComStock datasets, including the affected releases, severity, and status of each, visit the [Known Issues page]({{ site.baseurl }}{% link docs/known_issues.md %}).
+
 [Resources]({{site.baseurl}}{% link docs/resources/resources.md %}){: .btn .btn-uo .white-text} &mdash; Tutorials and How-to guides designed to assist using the data for common use cases, as well as Explanations and Reference materials are available on the [Resources page]({{  site.baseurl  }}{% link docs/resources/resources.md %}).
 
 [Frequently Asked Questions]({{site.baseurl}}{% link docs/faq.md %}){: .btn .btn-uo .white-text} &mdash; Answers to common questions are available on the [FAQ page]({{  site.baseurl  }}{% link docs/faq.md %}).

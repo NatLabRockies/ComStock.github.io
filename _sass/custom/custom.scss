@@ -246,3 +246,89 @@ $z-index-zoomed: 100;
 }
 
 // end image zoom functionality
+
+// known issues table (docs/known_issues.md)
+.ki-table {
+  border-collapse: collapse;
+  border: 1px solid #d8dee4;
+
+  th, td {
+    min-width: 0;
+    padding: 0.75rem 0.4rem;
+    vertical-align: middle;
+    border-left: 0;
+    border-bottom: 1px solid #d8dee4;
+  }
+
+  th {
+    background-color: #f6f6f6;
+    color: #57606a;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  th:first-child, td:first-child {
+    padding-left: 1rem;
+  }
+
+  .ki-id {
+    color: #57606a;
+    font-family: $mono-font-family;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .ki-issue {
+    min-width: 11rem;
+  }
+
+  .ki-releases {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .ki-summary {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .ki-pill {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ki-critical { background-color: #f6dfdf; color: #a61b1b; }
+  .ki-significant { background-color: #f4e8dc; color: #8f4700; }
+  .ki-caution { background-color: #eeead8; color: #695800; }
+  .ki-status { border-color: #d0d7de; background-color: $white; }
+  .ki-wontfix { color: #57606a; }
+  .ki-resolved { border-color: #1a6b4a; color: #1a6b4a; }
+  .ki-affects { background-color: #18212d; color: $white; }
+}
+
+.ki-filter {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+
+  label { font-weight: 600; }
+
+  select {
+    margin: 0 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #8c959f;
+    border-radius: $border-radius;
+    background-color: $white;
+    color: $body-text-color;
+    font: inherit;
+  }
+}
