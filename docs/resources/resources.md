@@ -97,6 +97,7 @@ This document serves as a guide and resource for the methodology and assumptions
 
 | Reference Documentation Version               | Release Date | Corresponding ComStock Dataset Release(s)                            |
 |-----------------------------------------------|--------------|----------------------------------------------------------------------|
+| [ComStock Reference Documentation: 2026 Release 1]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2026_1.pdf %}){% include corpus_text_link.html pdf="comstock_reference_documentation_2026_1.pdf" before=" (" after=")" %} | Dec. 2026 | 2026/comstock_amy2018_release_1 |
 | [ComStock Reference Documentation: 2025 Release 3]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_3.pdf %}){% include corpus_text_link.html pdf="comstock_reference_documentation_2025_3.pdf" before=" (" after=")" %} | Nov. 2025    | 2025/comstock_amy2018_release_3
 | [ComStock Reference Documentation: 2025 Release 2]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_2.pdf %}) | August 2025  | 2025/comstock_amy2018_release_2<br>2025/comstock_amy2012_release_2
 | [ComStock Reference Documentation: 2025 Release 1]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_1.pdf %}) | June 2025    | 2025/comstock_amy2018_release_1 
