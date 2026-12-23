@@ -63,9 +63,13 @@ Release webinar recordings and slides can be found at the [bottom of the page](#
 | hvac_0029  | [Variable Speed Pumps](https://docs.nlr.gov/docs/fy26osti/98223.pdf)                                                                        | 2025 Release 3 | {% include corpus_text_link.html pdf="98223.pdf" %} |
 | hvac_0030  | [Thermostat Setbacks During Unoccupied Periods](https://docs.nlr.gov/docs/fy26osti/98346.pdf)                                               | 2025 Release 3 | {% include corpus_text_link.html pdf="98346.pdf" %} |
 | hvac_0031  | [Fan Static Pressure Reset for Multizone VAV Systems](https://docs.nlr.gov/docs/fy26osti/98345.pdf)                                         | 2025 Release 3 | {% include corpus_text_link.html pdf="98345.pdf" %} |
+| hvac_0032  | Standard Performance Heat Pump Rooftop Unit with Original Heating Fuel Backup** | 2026 Release 1 |  |
+| hvac_0033  | Commercial HVAC Challenge Heat Pump Rooftop Unit, 2027 Specification, with Original Heating Fuel Backup** | 2026 Release 1 |  |
+| hvac_0034  | Commercial HVAC Challenge Heat Pump Rooftop Unit, Typical Performance, with Original Heating Fuel Backup** | 2026 Release 1 |  |
 | ltg_0001   | [LED Lighting](https://www.nlr.gov/docs/fy24osti/86100.pdf)                                                                                 | 2023 Release 1 | {% include corpus_text_link.html pdf="86100.pdf" %} |
 | ltg_0002   | [Lighting Controls](https://docs.nlr.gov/docs/fy26osti/96597.pdf)                                                                           | 2025 Release 2 | {% include corpus_text_link.html pdf="96597.pdf" %} |
 | ppl_0001   | [Electric Cooking Equipment](https://www.nlr.gov/docs/fy24osti/89130.pdf)                                                                   | 2024 Release 1 | {% include corpus_text_link.html pdf="89130.pdf" %} |
+| ref_0001   | Commercial Refrigeration Equipment Upgrade** | 2026 Release 1 |  |
 | gen_0001   | [Photovoltaics With 40% Rooftop Coverage](https://docs.nlr.gov/docs/fy25osti/95004.pdf)                                                     | 2025 Release 1 | {% include corpus_text_link.html pdf="95004.pdf" %} |
 | gen_0002   | [Photovoltaics With 40% Rooftop Coverage and Battery Storage][9]                                                                            | 2025 Release 2 | {% include corpus_text_link.html pdf="ComStock Measure Doc_PV with Battery Storage.pdf" %} |
 | dr_0001    | [Thermostat Control for Load Shedding](https://www.nlr.gov/docs/fy24osti/89340.pdf)                                                         | 2024 Release 1 | {% include corpus_text_link.html pdf="89340.pdf" %} |
@@ -107,7 +111,7 @@ Note: Webinars are not held for every ComStock dataset release.
 | 2023 Release 1  | [Recording](https://www.youtube.com/watch?v=7BHQfk6kvso) | [Slides](https://www.nlr.gov/docs/fy23osti/85853.pdf) |
 
 
-[1]:../../assets/files/measure_name_crosswalk_2025_3.csv
+[1]:../../assets/files/measure_name_crosswalk_2026_1.csv
 [8]:../../assets/files/ComStock Measure Doc_HP RTU Higher Compressor Lockout.pdf
 [9]:../../assets/files/ComStock Measure Doc_PV with Battery Storage.pdf
 [10]:../../assets/files/ComStock Measure Doc_Lighting Control for Emission Reduction.pdf

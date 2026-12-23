@@ -68,6 +68,10 @@ These documents provide explanations focusing on the *how* and *why* of various 
 - [2025 Release 3: Heat Pump and Envelope Package Naming]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_packages_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2025 Release 3: Supply Fan Motor Efficiency in Older HVAC Systems]({{  site.baseurl  }}{% link docs/resources/explanations/2025_release_3_fan_motor_efficiency_known_issue.md %})<span class="label label-blue">NEW</span>
 - [2024 Release 1 -- 2026 Release 1: Underestimated Electricity Bills in Retail Choice States]({{  site.baseurl  }}{% link docs/resources/explanations/2024_release_1_thru_2026_release_1_retail_choice_electricity_bills_known_issue.md %})<span class="label label-blue">NEW</span>
+- [2025 Release 1 -- 2026 Release 1: Package Applicability Columns for Upgrades 65, 67, and 68]({{  site.baseurl  }}{% link docs/resources/explanations/package_applicability_columns_known_issue.md %})<span class="label label-blue">NEW</span>
+- [2026 Release 1: Cluster ID and Name Mismatch in 100 Counties]({{  site.baseurl  }}{% link docs/resources/explanations/cluster_definition_mismatch_known_issue.md %})<span class="label label-blue">NEW</span>
+- [2026 Release 1: Humidification Electricity Missing from End Use Columns]({{  site.baseurl  }}{% link docs/resources/explanations/humidification_electricity_known_issue.md %})<span class="label label-blue">NEW</span>
+- [2026 Release 1: School HVAC Setpoint Schedules Do Not Follow the School Calendar]({{  site.baseurl  }}{% link docs/resources/explanations/school_setpoint_schedules_known_issue.md %})<span class="label label-blue">NEW</span>
 
 
 ## Training Videos
@@ -94,6 +98,7 @@ This document serves as a guide and resource for the methodology and assumptions
 
 | Reference Documentation Version               | Release Date | Corresponding ComStock Dataset Release(s)                            |
 |-----------------------------------------------|--------------|----------------------------------------------------------------------|
+| [ComStock Reference Documentation: 2026 Release 1]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2026_1.pdf %}){% include corpus_text_link.html pdf="comstock_reference_documentation_2026_1.pdf" before=" (" after=")" %} | Dec. 2026 | 2026/comstock_amy2018_release_1 |
 | [ComStock Reference Documentation: 2025 Release 3]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_3.pdf %}){% include corpus_text_link.html pdf="comstock_reference_documentation_2025_3.pdf" before=" (" after=")" %} | Nov. 2025    | 2025/comstock_amy2018_release_3
 | [ComStock Reference Documentation: 2025 Release 2]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_2.pdf %}) | August 2025  | 2025/comstock_amy2018_release_2<br>2025/comstock_amy2012_release_2
 | [ComStock Reference Documentation: 2025 Release 1]({{  site.baseurl  }}{% link assets/files/comstock_reference_documentation_2025_1.pdf %}) | June 2025    | 2025/comstock_amy2018_release_1 

@@ -59,8 +59,7 @@ VIEWS = {
     "by_puma_west": "by_state_west_vu",
 }
 ID_RE = re.compile(r"\b[a-z]+_\d{4}\b")
-# Order of measure categories in the table. A category not listed goes at the bottom.
-PREFIXES = ["env", "hvac", "ltg", "ppl", "gen", "dr", "pkg"]
+
 
 
 class ReleaseError(Exception):
@@ -171,8 +170,8 @@ def get_crosswalk(root, spec, manual):
 
 
 def read_crosswalk(spec, raw):
-    """(measures in this release as {id: documentation name}, {id: earlier releases it is in}),
-    from the crosswalk CSV."""
+    """(measures in this release as {id: documentation name}, {id: earlier releases it is in},
+    measure prefixes in the order the crosswalk lists them), from the crosswalk CSV."""
     year, num = spec["release"].split("_")
     try:
         rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
@@ -184,6 +183,11 @@ def read_crosswalk(spec, raw):
     columns = [c for c in rows[0] if c and pattern.match(c)]
     if not columns:
         raise ReleaseError(f"No '{year}..release_{num}_upgrade_id' column in the crosswalk.")
+    order = []
+    for row in rows:
+        prefix = (row["measure_id"] or "").strip().split("_")[0]
+        if prefix and prefix not in order:
+            order.append(prefix)
     older = [c for c in rows[0] if c and c.endswith("_upgrade_id") and c not in columns]
     included, problems, earlier = {}, [], {}
     for row in rows:
@@ -207,7 +211,7 @@ def read_crosswalk(spec, raw):
         raise ReleaseError(
             "The crosswalk gives one upgrade id to several measures:\n" + "\n".join(problems)
             + "\nFix the CSV, or if intended set allow_duplicate_upgrade_ids: true.")
-    return included, earlier
+    return included, earlier, order
 
 
 # ----------------------------------------------------------------- data page
@@ -330,15 +334,15 @@ def measure_row(root, measure, spec, ref_number):
     return f"| {mid:<10} | {link} | {year} Release {num} | {include} |", reference
 
 
-def rank(mid):
-    prefix = mid.split("_")[0]
-    return PREFIXES.index(prefix) if prefix in PREFIXES else len(PREFIXES)
-
-
-def update_measures_page(root, text, spec, included, earlier):
+def update_measures_page(root, text, spec, included, earlier, order):
     """(new text, the measures added). `included` is {id: crosswalk name}."""
     lines = text.split("\n")
     on_page = table_ids(lines)
+
+    def rank(mid):  # the crosswalk's category order; a category it lacks goes at the bottom
+        prefix = mid.split("_")[0]
+        return order.index(prefix) if prefix in order else len(order)
+
     overrides = {}
     for m in spec.get("new_measures") or []:
         if not m.get("id") or not ID_RE.fullmatch(m["id"]):
@@ -379,8 +383,10 @@ def update_measures_page(root, text, spec, included, earlier):
             definitions.append(reference)
             next_ref += 1
         # After the last row of the same or an earlier category.
-        after = max(i for mid, i in table_ids(lines).items() if rank(mid) <= rank(m["id"]))
-        lines.insert(after + 1, row)
+        rows_now = table_ids(lines)
+        earlier_rows = [i for mid, i in rows_now.items() if rank(mid) <= rank(m["id"])]
+        # None of this category or an earlier one yet: the new row goes first in the table.
+        lines.insert(max(earlier_rows) + 1 if earlier_rows else min(rows_now.values()), row)
 
     text = "\n".join(lines)
     text, count = re.subn(r"^\[1\]:.*$", lambda _: f"[1]:../../{spec['crosswalk']}",
@@ -418,11 +424,11 @@ def run(root, release, check_only=False, manual_crosswalk=False, weather=None,
     if not spec["crosswalk"].startswith("assets/files/") or not spec["crosswalk"].endswith(".csv"):
         raise ReleaseError("'crosswalk' must be a CSV in assets/files/.")
     raw, crosswalk_note = get_crosswalk(root, spec, manual_crosswalk)
-    included, earlier = read_crosswalk(spec, raw)
+    included, earlier, order = read_crosswalk(spec, raw)
     data, data_eol = read(root / DATA_PAGE)
     measures, measures_eol = read(root / MEASURES_PAGE)
     new_data = update_data_page(data, spec, len(included))
-    new_measures, added = update_measures_page(root, measures, spec, included, earlier)
+    new_measures, added = update_measures_page(root, measures, spec, included, earlier, order)
     if not check_only:
         if not manual_crosswalk:
             (root / spec["crosswalk"]).write_bytes(raw)
