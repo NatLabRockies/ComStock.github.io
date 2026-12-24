@@ -95,7 +95,7 @@ The ComStock release directory structure of the data lake is summarized in the t
 |weather                                | Key weather data used as an input to run the building energy models to create the dataset.|
 |data_dictionary.tsv                    | Describes the column names found in the metadata and timeseries data files. This file also specifies which columns are included in the “basic” and “full” metadata files.|
 |enumeration_dictionary.tsv             | Expands the definitions of the enumerations used in the metadata files.|
-|upgrades_lookup.json                   | Lookup table with upgrade ID and upgrade name for the given dataset release. |
+|upgrades_lookup.json                   | Lookup table with upgrade ID and upgrade name for the given dataset release. Upgrade ID 0 is always the baseline: the existing building stock with no upgrade applied. |
 |measure_name_crosswalk.csv             | Relates a universal “Measure ID” and the upgrade IDs and upgrade names (found in upgrades_lookup.json) across dataset releases.|
 
 #### File Types and How to Open
