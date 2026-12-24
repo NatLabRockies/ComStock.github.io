@@ -109,6 +109,14 @@ Expand the sections below for answers to frequently asked questions. If you have
     </div>
   </li>
 
+  <li class="acc" id="faq-weather-time-section"><input id="faq-weather-time" type="checkbox" /><label for="faq-weather-time">What time zone and interval do the weather data files use?</label>
+    <div class="show">
+      <p>The weather data files (.csv) in the "weather" directory of each ComStock dataset release on the OEDI Data Lake are hourly and use local standard time for each location, with no adjustment for daylight savings. Unlike the load profiles, they have not been converted to Eastern Standard Time (see the <i>What is the timezone of the timestamps?</i> FAQ). To line up weather data with load profiles, convert the weather timestamps from local standard time to Eastern Standard Time. For example, add two hours for a location in the Mountain time zone.</p>
+      <p>The timestamp indicates the end of each hour. So "13:00" represents the hour between 12:00 and 13:00. Each file starts at 01:00 on January 1 and ends at 00:00 on the following January 1.</p>
+      <p>AMY2018 and TMY3 files contain 8,760 hours. AMY2012 files contain all 8,784 hours of the leap year, including December 31, which is outside the simulation period (see the <i>How are leap years modeled?</i> FAQ). In TMY3 files, each month keeps the calendar year of the historical data it was drawn from, so the year in the timestamp changes from month to month.</p>
+    </div>
+  </li>
+
   <li class="acc" id="faq-timeseries-agg-weights-section"><input id="faq-timeseries-agg-weights" type="checkbox" /><label for="faq-timeseries-agg-weights">Do the timeseries aggregates have the sample weighting factors applied?</label>
     <div class="show">
       <p>Yes. The aggregates represent the total relevant building stock with all relevant weights applied (e.g., all small office buildings in the state of Colorado), not just the sum of the model results.</p>
