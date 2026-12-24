@@ -86,7 +86,7 @@ The ComStock release directory structure of the data lake is summarized in the t
 |---------------------------------------|-------------|
 |building_energy_models                 | Building energy models, in [OpenStudio](https://www.openstudio.net/) format, that were run to create the dataset.|
 |commercial_gap_model                   | Estimates the county-level, hourly electricity consumption of Commercial-sector (building and non-building, e.g. street lighting) uses not modeled in ComStock – the “commercial gap”.|
-|comparison_plots                       | Plots comparing this ComStock release to CBECS 2018, including energy consumption, and energy use intensity by fuel type, building type, vintage, and census division, and floor area by building type, vintage, and census division.|
+|comparison_plots                       | Plots comparing this ComStock release to CBECS 2018, including energy consumption, and energy use intensity by fuel type, building type, vintage, and census division, and floor area by building type, vintage, and census division. Starting with 2026 Release 1, this folder holds an interactive [comparison dashboard]({{site.baseurl}}{% link docs/resources/explanations/comparison_dashboard.md %}) that compares the release with CBECS 2018 and with metered electricity data, together with the data behind its figures.|
 |geographic_information                 | Information on various geographies used in the dataset provided for convenience. Includes map files showing the shapes of the geographies (states, PUMAs) used for partitioning and a lookup table mapping between census tracts and various other geographies. |
 |metadata_and_annual_results            | Building characteristics (age, area, HVAC system type, etc.) and annual results for each building energy models.|
 |metadata_and_annual_results_aggregates | Building characteristics (age, area, HVAC system type, etc.) and annual results aggregated to a specific geography (e.g, state, county, PUMA).|
@@ -95,7 +95,7 @@ The ComStock release directory structure of the data lake is summarized in the t
 |weather                                | Key weather data used as an input to run the building energy models to create the dataset.|
 |data_dictionary.tsv                    | Describes the column names found in the metadata and timeseries data files. This file also specifies which columns are included in the “basic” and “full” metadata files.|
 |enumeration_dictionary.tsv             | Expands the definitions of the enumerations used in the metadata files.|
-|upgrades_lookup.json                   | Lookup table with upgrade ID and upgrade name for the given dataset release. |
+|upgrades_lookup.json                   | Lookup table with upgrade ID and upgrade name for the given dataset release. Upgrade ID 0 is always the baseline: the existing building stock with no upgrade applied. |
 |measure_name_crosswalk.csv             | Relates a universal “Measure ID” and the upgrade IDs and upgrade names (found in upgrades_lookup.json) across dataset releases.|
 
 #### File Types and How to Open
@@ -141,6 +141,24 @@ The third level of “out.” is where you’ll find the energy consumption for 
 
 Finally, units are denoted by a “..” with the unit following.
 
-![](../assets/images/field_naming_convention.png)
+| Level | Prefix or Name | Description | Example |
+|-------|----------------|-------------|---------|
+| First level | `in.` | Inputs of building characteristics and geospatial codes | `in.window_type` |
+| First level | `out.` | Simulation outputs | `out.electricity.refrigeration.energy_consumption..kwh` |
+| First level | `calc.` | Calculated values such as totals and % savings | `calc.weighted.electricity.cooling.energy_consumption..tbtu` |
+| First level | `weight` | Value for scaling single model results to national scale | `4.8960474` |
+| First level | `bldg_id` | Unique ID of the building model | `3324` |
+| First level | `upgrade` | Unique ID number for upgrade | `5` |
+| First level | `model_count` | Number of models aggregated (timeseries files) | `5334` |
+| First level | `applicability` | Whether the upgrade was applied to the model | `FALSE` |
+| Second level | `out.[fuel type]` | Fuel type - electricity, natural gas, etc. | `out.natural_gas.water_systems.energy_consumption..kwh` |
+| Second level | `out.emissions` | Emission values | `out.emissions.electricity.egrid..co2e_kg` |
+| Second level | `out.utility_bills` | Utility bill values | `out.utility_bills.electricity_bill_intensity..usd_per_ft2` |
+| Second level | `out.params` | Model parameters and summary statistics | `out.params.dx_cooling_average_cop..cop` |
+| Second level | `out.qoi` | Quantities of interest such as peak demand | `out.qoi.maximum_daily_use_summer_kw..kw` |
+| Second level | `out.site_energy` | Total of all end uses, site energy | `out.site_energy.total.energy_consumption..kwh` |
+| Third level | `out.[fuel type].[end use]` | End uses – heating, cooling, lighting, water systems, etc. | `out.electricity.heating.energy_consumption..kwh` |
+| Units | `..foo` | `..` denotes the start of the unit name | `..kWh_per_ft2` |
+{: .wrap-code }
 
 [^1]: OEDI file structure for 2024 Release 2 and continuing forward
