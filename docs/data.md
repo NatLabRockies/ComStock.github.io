@@ -141,6 +141,24 @@ The third level of “out.” is where you’ll find the energy consumption for 
 
 Finally, units are denoted by a “..” with the unit following.
 
-![](../assets/images/field_naming_convention.png)
+| Level | Prefix or Name | Description | Example |
+|-------|----------------|-------------|---------|
+| First level | `in.` | Inputs of building characteristics and geospatial codes | `in.window_type` |
+| First level | `out.` | Simulation outputs | `out.electricity.refrigeration.energy_consumption..kwh` |
+| First level | `calc.` | Calculated values such as totals and % savings | `calc.weighted.electricity.cooling.energy_consumption..tbtu` |
+| First level | `weight` | Value for scaling single model results to national scale | `4.8960474` |
+| First level | `bldg_id` | Unique ID of the building model | `3324` |
+| First level | `upgrade` | Unique ID number for upgrade | `5` |
+| First level | `model_count` | Number of models aggregated (timeseries files) | `5334` |
+| First level | `applicability` | Whether the upgrade was applied to the model | `FALSE` |
+| Second level | `out.[fuel type]` | Fuel type - electricity, natural gas, etc. | `out.natural_gas.water_systems.energy_consumption..kwh` |
+| Second level | `out.emissions` | Emission values | `out.emissions.electricity.egrid..co2e_kg` |
+| Second level | `out.utility_bills` | Utility bill values | `out.utility_bills.electricity_bill_intensity..usd_per_ft2` |
+| Second level | `out.params` | Model parameters and summary statistics | `out.params.dx_cooling_average_cop..cop` |
+| Second level | `out.qoi` | Quantities of interest such as peak demand | `out.qoi.maximum_daily_use_summer_kw..kw` |
+| Second level | `out.site_energy` | Total of all end uses, site energy | `out.site_energy.total.energy_consumption..kwh` |
+| Third level | `out.[fuel type].[end use]` | End uses – heating, cooling, lighting, water systems, etc. | `out.electricity.heating.energy_consumption..kwh` |
+| Units | `..foo` | `..` denotes the start of the unit name | `..kWh_per_ft2` |
+{: .wrap-code }
 
 [^1]: OEDI file structure for 2024 Release 2 and continuing forward
