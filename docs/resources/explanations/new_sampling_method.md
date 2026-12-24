@@ -6,6 +6,9 @@ nav_order: 8
 ---
 
 # New ComStock Sampling Method
+
+**_This explanation applies to ComStock datasets from 2024 Release 2 and later. For datasets from 2024 Release 1 and earlier, see the [Sampling and Weighting in ComStock]({{site.baseurl}}{% link docs/resources/explanations/sampling_and_weighting.md %}) explanation._**
+
 ComStock™ uses statistical sampling methods to generate building energy models that represent the U.S. commercial building stock.
 
 Beginning with Standard Dataset Release (SDR) 2024 Release 2, ComStock datasets use an improved sampling methodology. The update delivers several improvements that enhance ComStock’s usability and expand its applicability. One key advancement is higher spatial granularity, which allows for more accurate representation of smaller geographies, such as cities and towns. This improvement enables users to conduct more detailed analyses at the city level, supporting use cases like localized energy planning and building stock assessments.
