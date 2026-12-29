@@ -11,7 +11,7 @@ search_exclude: true
 {%- assign llms_ci = site.data.corpus_index -%}
 {%- assign llms_tag = llms_ci.corpus_version | default: "main" -%}
 {%- assign llms_product = llms_ci.product | default: "comstock" -%}
-{%- assign llms_release = llms_ci.release | default: "comstock_amy2018_2025_release_3" -%}
+{%- assign llms_release = llms_ci.release | default: "comstock_amy2018_2026_release_1" -%}
 {%- capture llms_corpus -%}
 https://raw.githubusercontent.com/NatLabRockies/buildstock-corpus/{{ llms_tag }}/processed/{{ llms_product }}/{{ llms_release }}
 {%- endcapture -%}
