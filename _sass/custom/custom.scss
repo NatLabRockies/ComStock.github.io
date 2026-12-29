@@ -246,3 +246,10 @@ $z-index-zoomed: 100;
 }
 
 // end image zoom functionality
+
+// Tables whose cells hold long field names: let the names wrap so the table fits the page
+// instead of squeezing the other columns. Use with {: .wrap-code } on the line after the table.
+table.wrap-code td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

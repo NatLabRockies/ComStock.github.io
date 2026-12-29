@@ -105,6 +105,7 @@ Note: Webinars are not held for every ComStock dataset release.
 
 | Dataset Release | Webinar Recording                                        | Webinar Slides                                         |
 |-----------------|----------------------------------------------------------|--------------------------------------------------------|
+| 2026 Release 1  | No recording                                             | [Slides][13]                                           |
 | 2024 Release 2  | [Recording](https://www.youtube.com/watch?v=QeeD6clu4zo) | [Slides](https://www.nlr.gov/docs/fy25osti/92766.pdf) |
 | 2024 Release 1  | [Recording](https://www.youtube.com/watch?v=ffybn3Xzk0E) | [Slides](https://www.nlr.gov/docs/fy24osti/89653.pdf) |
 | 2023 Release 2  | [Recording](https://www.youtube.com/watch?v=uA8bThraO_E) | [Slides](https://www.nlr.gov/docs/fy24osti/87746.pdf) |
@@ -117,3 +118,4 @@ Note: Webinars are not held for every ComStock dataset release.
 [10]:../../assets/files/ComStock Measure Doc_Lighting Control for Emission Reduction.pdf
 [11]:../../assets/files/ComStock Measure Doc_Low Priority Device Switching During Peak Hours.pdf
 [12]:../../assets/files/ComStock Measure Doc_Dim Lighting During Peak Hours.pdf
+[13]:../../assets/files/ComStock_2026_Release_1_Slides.pdf
