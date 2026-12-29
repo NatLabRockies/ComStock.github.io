@@ -29,7 +29,7 @@ Releases before 2026 Release 1 have no dashboard. Their `comparison_plots` folde
 |-----------|------------|------------------------------|
 | CBECS 2018 | The national sample survey of commercial buildings by the U.S. Energy Information Administration (EIA) | Annual energy by fuel and end use, floor area, the distribution of energy use intensity (EUI) across buildings, and main heating fuel |
 | AMI data | Hourly electricity readings from utility meters on commercial buildings in nine regions, assembled for the [End-Use Load Profiles project](https://www.nlr.gov/docs/fy22osti/80889.pdf) | Hourly electricity load shapes by building type, season, and day type |
-| Previous ComStock release | The release published before the one the dashboard describes | Optional. Shows what changed between releases |
+| Previous ComStock release | The release published before the one the dashboard describes | Shows what changed between releases |
 
 Neither reference is complete or exact. CBECS is a survey with sampling error, and the AMI data cover a few counties in each region. Where ComStock and a reference differ, either can be closer to the actual building stock. See [Limits of the References](#limits-of-the-references).
 
